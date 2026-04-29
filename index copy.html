@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Ensueños by Salomé Marín | Integral Coaching</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    :root {
+      --pink-soft: #f8dfe7;
+      --pink-light: #fff5f8;
+      --pink-medium: #e9b8c7;
+      --gold: #c49a42;
+      --gold-dark: #9f7426;
+      --brown: #4b342a;
+      --cream: #fffaf3;
+      --white: #ffffff;
+      --text: #352822;
+      --muted: #8a6f64;
+      --shadow: 0 24px 70px rgba(91, 55, 39, 0.14);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --transition: all 0.35s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--pink-light);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      position: relative;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.9), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(196, 154, 66, 0.16), transparent 26%),
+        linear-gradient(180deg, #fff7fa 0%, #fffaf3 40%, #fff5f8 100%);
+    }
+
+    .navbar {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #efd38c);
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(196, 154, 66, 0.28);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      letter-spacing: 0.8px;
+      color: var(--brown);
+      line-height: 1;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-button {
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--brown);
+      color: var(--white);
+      box-shadow: 0 16px 34px rgba(75, 52, 42, 0.22);
+    }
+
+    .hero {
+      width: min(1180px, calc(100% - 32px));
+      margin: 18px auto 0;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 46px;
+      align-items: center;
+      min-height: calc(100vh - 104px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-content {
+      padding: 36px 0 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border: 1px solid rgba(196, 154, 66, 0.35);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.64);
+      backdrop-filter: blur(10px);
+      color: var(--gold-dark);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 2.2px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 6px rgba(196, 154, 66, 0.15);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: 0.86;
+      color: var(--brown);
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      display: block;
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 620px;
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 15px 25px;
+      font-weight: 700;
+      font-size: 14px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #e9c46f);
+      color: var(--white);
+      box-shadow: 0 18px 40px rgba(196, 154, 66, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 24px 52px rgba(196, 154, 66, 0.45);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--brown);
+      border: 1px solid rgba(75, 52, 42, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-3px);
+      border-color: rgba(196, 154, 66, 0.5);
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 14px;
+      max-width: 600px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(196, 154, 66, 0.14);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 16px 40px rgba(90, 53, 43, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      color: var(--gold-dark);
+      line-height: 1;
+    }
+
+    .stat span {
+      display: block;
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 18px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 46px;
+      overflow: hidden;
+      min-height: 690px;
+      background:
+        linear-gradient(180deg, rgba(248, 223, 231, 0.35), rgba(255, 250, 243, 0.95)),
+        url("assets/salome-hero.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0) 25%, rgba(45, 30, 24, 0.45) 100%),
+        radial-gradient(circle at 80% 15%, rgba(255,255,255,0.65), transparent 20%);
+    }
+
+    .hero-card-badge {
+      position: absolute;
+      top: 28px;
+      right: 28px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(196, 154, 66, 0.22);
+      border-radius: 999px;
+      padding: 12px 16px;
+      backdrop-filter: blur(12px);
+      color: var(--gold-dark);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .hero-card-info {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: 26px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 30px;
+      padding: 24px;
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-card-info p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .hero-card-info h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      color: var(--brown);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: -6px;
+      bottom: 90px;
+      width: 220px;
+      background: var(--white);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 22px 54px rgba(75, 52, 42, 0.18);
+      border: 1px solid rgba(196, 154, 66, 0.18);
+    }
+
+    .floating-card strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      color: var(--gold-dark);
+      margin-bottom: 8px;
+    }
+
+    .floating-card span {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 95px 0;
+    }
+
+    .section-header {
+      max-width: 760px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .section-kicker {
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(38px, 5vw, 68px);
+      line-height: 1;
+      color: var(--brown);
+      margin-bottom: 18px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 16px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 520px;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(180deg, rgba(248, 223, 231, 0.2), rgba(75, 52, 42, 0.34)),
+        url("assets/gallery-1.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-image::after {
+      content: "ENSUEÑOS";
+      position: absolute;
+      left: 26px;
+      bottom: 22px;
+      font-family: 'Cormorant Garamond', serif;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 52px;
+      letter-spacing: 4px;
+    }
+
+    .about-content {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(196, 154, 66, 0.15);
+      border-radius: var(--radius-xl);
+      padding: 42px;
+      box-shadow: 0 18px 60px rgba(75, 52, 42, 0.08);
+      backdrop-filter: blur(12px);
+    }
+
+    .about-content h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 54px;
+      color: var(--brown);
+      line-height: 1;
+      margin-bottom: 22px;
+    }
+
+    .about-content p {
+      color: var(--muted);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .signature {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .signature-line {
+      width: 58px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .signature span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--gold-dark);
+      font-style: italic;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .program-card {
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(196, 154, 66, 0.16);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      min-height: 230px;
+      box-shadow: 0 18px 44px rgba(75, 52, 42, 0.08);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-card::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      right: -40px;
+      top: -40px;
+      border-radius: 50%;
+      background: rgba(196, 154, 66, 0.09);
+      transition: var(--transition);
+    }
+
+    .program-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 64px rgba(75, 52, 42, 0.14);
+      border-color: rgba(196, 154, 66, 0.36);
+    }
+
+    .program-card:hover::after {
+      transform: scale(1.3);
+    }
+
+    .program-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(196, 154, 66, 0.18), rgba(248, 223, 231, 0.7));
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 22px;
+    }
+
+    .program-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      color: var(--brown);
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .program-card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .experience {
+      background:
+        linear-gradient(135deg, rgba(75, 52, 42, 0.92), rgba(75, 52, 42, 0.82)),
+        url("assets/gallery-2.jpg") center/cover fixed no-repeat;
+      margin: 40px 0;
+      padding: 110px 0;
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .experience::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(196,154,66,0.25), transparent 25%);
+    }
+
+    .experience-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .experience h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 6vw, 74px);
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+    .experience p {
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .experience-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .experience-item strong {
+      color: #f2d488;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .experience-item span {
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 18px;
+    }
+
+    .gallery-item {
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--pink-soft);
+      box-shadow: 0 18px 48px rgba(75, 52, 42, 0.11);
+      position: relative;
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 45%, rgba(45, 30, 24, 0.36));
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-item.large {
+      grid-row: span 2;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .step {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(196, 154, 66, 0.14);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 18px 42px rgba(75, 52, 42, 0.07);
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brown);
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+
+    .step p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .cta {
+      width: min(1180px, calc(100% - 32px));
+      margin: 60px auto 0;
+      border-radius: 44px;
+      padding: 70px;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.45), transparent 30%),
+        linear-gradient(135deg, #e8b8c6, #fff3e2 48%, #c49a42);
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "WOMEN POWER";
+      position: absolute;
+      right: -60px;
+      bottom: -20px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 110px;
+      color: rgba(255, 255, 255, 0.26);
+      letter-spacing: 6px;
+      white-space: nowrap;
+    }
+
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(42px, 5vw, 68px);
+      line-height: 0.96;
+      color: var(--brown);
+      margin-bottom: 20px;
+    }
+
+    .cta p {
+      color: #5b4036;
+      line-height: 1.8;
+      max-width: 620px;
+      margin-bottom: 28px;
+    }
+
+    .cta-box {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 28px;
+      padding: 28px;
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(14px);
+    }
+
+    .cta-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cta-box strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      color: var(--brown);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .cta-box a {
+      width: 100%;
+    }
+
+    footer {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 58px 0 34px;
+    }
+
+    .footer-inner {
+      border-top: 1px solid rgba(196, 154, 66, 0.22);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .socials {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .socials a {
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: #25D366;
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      box-shadow: 0 18px 42px rgba(37, 211, 102, 0.38);
+      z-index: 40;
+      transition: var(--transition);
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-5px) scale(1.03);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: all 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-content {
+        padding-bottom: 20px;
+      }
+
+      .hero-card {
+        min-height: 580px;
+      }
+
+      .about-grid,
+      .experience-inner,
+      .cta {
+        grid-template-columns: 1fr;
+      }
+
+      .program-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 260px 260px 260px;
+      }
+
+      .gallery-item.large {
+        grid-row: span 1;
+        grid-column: span 2;
+      }
+
+      .floating-card {
+        left: 10px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        padding-top: 16px;
+      }
+
+      .brand-text strong {
+        font-size: 22px;
+      }
+
+      .hero {
+        width: min(100% - 24px, 1180px);
+        gap: 18px;
+      }
+
+      .hero h1 {
+        font-size: 62px;
+      }
+
+      .hero-description {
+        font-size: 15px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: 500px;
+        border-radius: 34px;
+      }
+
+      .hero-card-info {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        padding: 18px;
+      }
+
+      .hero-card-info h3 {
+        font-size: 28px;
+      }
+
+      .hero-card-badge {
+        top: 18px;
+        right: 18px;
+      }
+
+      .floating-card {
+        position: relative;
+        left: auto;
+        bottom: auto;
+        width: 100%;
+        margin-top: 16px;
+      }
+
+      .section {
+        width: min(100% - 24px, 1180px);
+        padding: 70px 0;
+      }
+
+      .about-content {
+        padding: 28px;
+      }
+
+      .about-content h2 {
+        font-size: 42px;
+      }
+
+      .about-image {
+        min-height: 390px;
+      }
+
+      .program-grid,
+      .timeline,
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-rows: repeat(5, 260px);
+      }
+
+      .gallery-item.large {
+        grid-column: span 1;
+      }
+
+      .experience {
+        padding: 76px 0;
+      }
+
+      .cta {
+        width: min(100% - 24px, 1180px);
+        padding: 36px 24px;
+        border-radius: 32px;
+      }
+
+      .cta-box strong {
+        font-size: 34px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="navbar">
+      <a href="#" class="brand">
+        <div class="brand-mark">E</div>
+        <div class="brand-text">
+          <strong>Ensueños</strong>
+          <span>by Salomé Marín</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#programa">Programa</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#galeria">Galería</a>
+        <a href="#inscripcion" class="nav-button">Inscribirme</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Integral Coaching · Nueva modalidad</div>
+
+        <h1>
+          Women
+          <span>Power</span>
+        </h1>
+
+        <p class="hero-description">
+          Un programa integral para fortalecer tu seguridad, presencia escénica,
+          imagen personal y comunicación. Aprende modelaje, oratoria, styling,
+          etiqueta social, fotoposes, casting y mucho más en una experiencia
+          elegante, formativa y transformadora.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-primary"
+            href="https://wa.me/593984922063?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20programa%20Women%20Power%20de%20Ensue%C3%B1os."
+            target="_blank"
+          >
+            Reservar mi cupo
+          </a>
+
+          <a class="btn-secondary" href="#programa">
+            Ver programa
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <strong>360°</strong>
+            <span>Formación integral de imagen, presencia y comunicación.</span>
+          </div>
+
+          <div class="stat">
+            <strong>2026</strong>
+            <span>Inicio de nueva etapa, nueva casa y nueva modalidad.</span>
+          </div>
+
+          <div class="stat">
+            <strong>+7</strong>
+            <span>Áreas de aprendizaje para potenciar tu marca personal.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="hero-card">
+          <div class="hero-card-badge">Nuevo ciclo</div>
+
+          <div class="hero-card-info">
+            <h3>Ensueños Integral Coaching</h3>
+            <p>
+              Un espacio diseñado para mujeres que desean verse, expresarse y
+              proyectarse con seguridad, elegancia y autenticidad.
+            </p>
+          </div>
+        </div>
+
+        <div class="floating-card">
+          <strong>6 de abril</strong>
+          <span>Fecha de inicio del programa Women Power.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="about-grid">
+        <div class="about-image reveal"></div>
+
+        <div class="about-content reveal">
+          <div class="section-kicker">Sobre la marca</div>
+
+          <h2>Una experiencia para descubrir tu mejor versión</h2>
+
+          <p>
+            Ensueños by Salomé Marín nace como una propuesta de formación
+            integral enfocada en la seguridad personal, la elegancia, la
+            comunicación y la presencia escénica.
+          </p>
+
+          <p>
+            Más que un taller de modelaje, es un espacio para aprender a
+            proyectarte con confianza, moverte con seguridad, hablar con claridad
+            y construir una imagen personal coherente con lo que quieres transmitir.
+          </p>
+
+          <div class="signature">
+            <div class="signature-line"></div>
+            <span>by Salomé Marín</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="programa">
+      <div class="section-header reveal">
+        <div class="section-kicker">Programa Women Power</div>
+        <h2 class="section-title">Formación elegante, práctica y transformadora</h2>
+        <p class="section-text">
+          Cada módulo está pensado para desarrollar habilidades que fortalecen la
+          imagen personal, la expresión, el desenvolvimiento social y la seguridad
+          frente a distintos escenarios.
+        </p>
+      </div>
+
+      <div class="program-grid">
+        <article class="program-card reveal">
+          <div class="program-icon">👠</div>
+          <h3>Modelaje</h3>
+          <p>
+            Aprende postura, caminata, presencia en pasarela y dominio corporal
+            para proyectar seguridad y elegancia.
+          </p>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-icon">🎙️</div>
+          <h3>Oratoria</h3>
+          <p>
+            Desarrolla una comunicación clara, segura y natural para hablar frente
+            al público con confianza.
+          </p>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-icon">✨</div>
+          <h3>Styling</h3>
+          <p>
+            Descubre herramientas para potenciar tu estilo personal, combinar
+            prendas y construir una imagen coherente.
+          </p>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-icon">🍽️</div>
+          <h3>Etiqueta</h3>
+          <p>
+            Fortalece tu desenvolvimiento en espacios sociales, eventos, reuniones
+            y situaciones formales.
+          </p>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-icon">📸</div>
+          <h3>Fotoposes</h3>
+          <p>
+            Aprende ángulos, expresión, postura y lenguaje corporal para sesiones
+            fotográficas y contenido digital.
+          </p>
+        </article>
+
+        <article class="program-card reveal">
+          <div class="program-icon">🌟</div>
+          <h3>Casting</h3>
+          <p>
+            Prepárate para presentaciones, entrevistas, desfiles, procesos de
+            selección y oportunidades de marca.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience" id="experiencia">
+      <div class="experience-inner">
+        <div class="reveal">
+          <div class="section-kicker">Experiencia premium</div>
+          <h2>Una formación con propósito, presencia y estilo</h2>
+          <p>
+            El objetivo no es únicamente aprender técnicas. El objetivo es que cada
+            participante descubra cómo proyectar su personalidad con seguridad,
+            elegancia y autenticidad.
+          </p>
+        </div>
+
+        <div class="experience-list">
+          <div class="experience-item reveal">
+            <strong>Confianza personal</strong>
+            <span>Trabajo progresivo para mejorar seguridad, presencia y actitud.</span>
+          </div>
+
+          <div class="experience-item reveal">
+            <strong>Imagen y comunicación</strong>
+            <span>Herramientas para expresarte mejor y proyectar una imagen más profesional.</span>
+          </div>
+
+          <div class="experience-item reveal">
+            <strong>Preparación escénica</strong>
+            <span>Desenvolvimiento para pasarela, fotografía, eventos y presentaciones.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="section-header reveal">
+        <div class="section-kicker">Galería</div>
+        <h2 class="section-title">Momentos que inspiran</h2>
+        <p class="section-text">
+          Este espacio puede mostrar sesiones, clases, pasarelas, eventos,
+          estudiantes, backstage y contenido tomado desde Instagram.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item large reveal">
+          <img src="assets/gallery-1.jpg" alt="Ensueños by Salomé Marín">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="assets/gallery-2.jpg" alt="Clase de modelaje">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="assets/gallery-3.jpg" alt="Programa Women Power">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="assets/gallery-4.jpg" alt="Styling y fotoposes">
+        </div>
+
+        <div class="gallery-item reveal">
+          <img src="assets/salome-hero.jpg" alt="Salomé Marín">
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header reveal">
+        <div class="section-kicker">Proceso</div>
+        <h2 class="section-title">Cómo iniciar tu experiencia</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <h3>Contacto</h3>
+          <p>Solicita información por WhatsApp y recibe detalles del programa.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <h3>Inscripción</h3>
+          <p>Reserva tu cupo para el nuevo ciclo Women Power.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <h3>Formación</h3>
+          <p>Participa en clases prácticas de imagen, modelaje y comunicación.</p>
+        </div>
+
+        <div class="step reveal">
+          <div class="step-number">4</div>
+          <h3>Transformación</h3>
+          <p>Aplica lo aprendido para proyectarte con más seguridad y estilo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="inscripcion">
+      <div class="cta-content reveal">
+        <div class="section-kicker">Inscripciones abiertas</div>
+        <h2>Es momento de proyectar tu poder personal</h2>
+        <p>
+          Women Power es una invitación a crecer, aprender y construir una versión
+          más segura, elegante y auténtica de ti.
+        </p>
+
+        <a
+          class="btn-primary"
+          href="https://wa.me/593984922063?text=Hola%2C%20quiero%20inscribirme%20en%20Women%20Power%20de%20Ensue%C3%B1os."
+          target="_blank"
+        >
+          Inscribirme por WhatsApp
+        </a>
+      </div>
+
+      <div class="cta-box reveal">
+        <span>Inicio del programa</span>
+        <strong>6 de abril 2026</strong>
+
+        <a
+          class="btn-secondary"
+          href="https://wa.me/593984922063?text=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20del%20programa."
+          target="_blank"
+        >
+          Solicitar información
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          © 2026 Ensueños by Salomé Marín. Todos los derechos reservados.
+        </div>
+
+        <div class="socials">
+          <a href="https://www.instagram.com/ensuenosbysalomemarin/" target="_blank">Ensueños</a>
+          <a href="https://www.instagram.com/salmabysalomemarin/" target="_blank">Salma</a>
+          <a href="https://www.instagram.com/salome_marin/" target="_blank">Salomé Marín</a>
+        </div>
+      </div>
+    </footer>
+
+    <a
+      class="whatsapp-float"
+      href="https://wa.me/593984922063?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Ensue%C3%B1os."
+      target="_blank"
+      aria-label="WhatsApp"
+    >
+      ☎
+    </a>
+  </main>
+
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    revealElements.forEach((element) => observer.observe(element));
+  </script>
+</body>
+</html>
